@@ -1,12 +1,10 @@
-High-level shader language
-
 Shader "Custom/SimpleWater"
 {
     Properties
     {
         _ShallowColor("Shallow Color(浅瀬の色)", Color) = (0.3,0.8,0.9,1)
         _DeepColor("Deep Color(深場の色)",Color) = (0.05,0.2,0.5,1)
-        DepthDistance("Depth Distance(透ける深さ)"), Float) = 2.0
+        _DepthDistance("Depth Distance(透ける深さ)", Float) = 2.0
         _Smoothness("Smoothness(ツヤ)", Range(0,1)) = 0.9
     }
 
@@ -45,7 +43,7 @@ Shader "Custom/SimpleWater"
             struct Varyings
             {
                 float4 positionCS : SV_POSITION;
-                float4 screenPos  ; TEXCOORD0;
+                float4 screenPos  : TEXCOORD0;
                 float3 positionWS : TEXCOORD1;
                 float3 normalWS   : TEXCOORD2;
             };
@@ -54,7 +52,7 @@ Shader "Custom/SimpleWater"
                 half4 _ShallowColor;
                 half4 _DeepColor;
                 float _DepthDistance;
-                half _ Smoothness;
+                half _Smoothness;
             CBUFFER_END
 
             // 頂点シェーダー
@@ -70,7 +68,7 @@ Shader "Custom/SimpleWater"
                 // 法線をワールド座標に変換
                 output.normalWS = TransformObjectToWorldNormal(input.normalOS);
 
-                // Screen Position (Mode:Raw) に相当する値を計算してフラグメントへ渡す
+                // Screen Position に相当する値を計算してフラグメントへ渡す
                 output.screenPos = ComputeScreenPos(output.positionCS);
 
                 return output;
@@ -79,40 +77,24 @@ Shader "Custom/SimpleWater"
             // フラグメントシェーダー
             half4 frag(Varyings input) : SV_Target
             {
-                // 1. 浅瀬の透け感の計算----------------------------------------
-                
-                // 画面上のUV座標の計算
+                // 1. 浅瀬の透け感の計算
                 float2 screenUV = input.screenPos.xy / input.screenPos.w;
-
-                // カメラから水面の下までの生の深度を取得
                 float rawDepth = SampleSceneDepth(screenUV);
-                // カメラからの実際の距離に変換
-                float sceneEyeDepth = LinearEyeDepth(rawDEpth, _ZBufferParams);
-
-                // Screen Position (Raw) の A (w成分) に相当
+                float sceneEyeDepth = LinearEyeDepth(rawDepth, _ZBufferParams);
                 float waterEyeDepth = input.screenPos.w;
-
-                // 水面の真下にある地面までの距離
                 float depthDiff = sceneEyeDepth - waterEyeDepth;
-
-                // 深さの差を0.0～1.0に正規化
                 float depthFactor = saturate(depthDiff / _DepthDistance);
 
-                // 2. 色と透明度の決定------------------------------------------
-
-                // 浅瀬の色と深場の色をブレンド
-                half3 = waterColor = lerp(_ShallowColor.rgb, _DeepColor.rgb, depthFactor);
-
-                // 簡易的な太陽光のハイライト
+                // 2. 色と透明度の決定
+                half3 waterColor = lerp(_ShallowColor.rgb, _DeepColor.rgb, depthFactor);
                 Light mainLight = GetMainLight();
                 float3 viewDir = normalize(_WorldSpaceCameraPos - input.positionWS);
                 float3 halfVector = normalize(mainLight.direction + viewDir);
                 float NdotH = saturate(dot(normalize(input.normalWS), halfVector));
                 float specular = pow(NdotH, _Smoothness * 128.0) * _Smoothness;
-
                 half3 finalColor = waterColor + (mainLight.color * specular);
 
-                // Alpha : depthFactor をそのまま透明度として出力
+                // Alpha : depthFactor を透明度として出力
                 return half4(finalColor, depthFactor);
             }
             ENDHLSL
