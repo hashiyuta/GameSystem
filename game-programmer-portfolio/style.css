@@ -1,0 +1,620 @@
+/* ================================
+   カラー変数・基本設定
+================================ */
+:root {
+  --bg-main: #07050a;
+  --bg-alt: rgba(24, 15, 20, 0.55);
+  --bg-card: rgba(30, 20, 22, 0.84);
+  --border-color: rgba(251, 146, 60, 0.22);
+  --text-main: #f6efe8;
+  --text-muted: #c2b2a3;
+  --accent: #fb923c;
+  --accent-strong: #ea580c;
+  --accent-soft: rgba(251, 146, 60, 0.15);
+  --success: #f59e0b;
+  --radius: 14px;
+  --max-width: 1080px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-main);
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(234, 88, 12, 0.18), transparent 46%),
+    radial-gradient(ellipse at 85% 25%, rgba(168, 85, 247, 0.12), transparent 44%),
+    radial-gradient(ellipse at 70% 78%, rgba(245, 158, 11, 0.13), transparent 48%),
+    radial-gradient(ellipse at 22% 85%, rgba(190, 24, 93, 0.1), transparent 45%),
+    var(--bg-main);
+  background-attachment: fixed;
+  color: var(--text-main);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 宇宙背景の星空レイヤー */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 24px 36px, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(1px 1px at 90px 140px, rgba(254, 215, 170, 0.75), transparent),
+    radial-gradient(1.5px 1.5px at 160px 70px, rgba(255, 255, 255, 0.65), transparent),
+    radial-gradient(2px 2px at 45px 180px, rgba(251, 146, 60, 0.75), transparent),
+    radial-gradient(1px 1px at 130px 20px, rgba(253, 230, 138, 0.8), transparent),
+    radial-gradient(1px 1px at 210px 115px, rgba(255, 255, 255, 0.55), transparent),
+    radial-gradient(1.5px 1.5px at 255px 210px, rgba(254, 215, 170, 0.65), transparent),
+    radial-gradient(1px 1px at 175px 245px, rgba(255, 255, 255, 0.7), transparent);
+  background-size: 280px 260px;
+  animation: starTwinkle 6s ease-in-out infinite alternate;
+}
+
+@keyframes starTwinkle {
+  0% {
+    opacity: 0.68;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.mono {
+  font-family: "JetBrains Mono", Consolas, Monaco, monospace;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: min(100% - 32px, var(--max-width));
+  margin-inline: auto;
+}
+
+/* ================================
+   ヘッダー
+================================ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(9, 6, 13, 0.8);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 68px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 700;
+}
+
+.brand-name {
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+/* ================================
+   ヒーローセクション
+================================ */
+.hero {
+  padding: 72px 0 64px;
+  background:
+    radial-gradient(circle at 20% 28%, rgba(251, 146, 60, 0.14), transparent 46%),
+    radial-gradient(circle at 78% 22%, rgba(245, 158, 11, 0.08), transparent 42%);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.hero-badge {
+  display: inline-block;
+  margin: 0 0 14px;
+  padding: 5px 12px;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  background-color: var(--accent-soft);
+  border: 1px solid rgba(251, 146, 60, 0.35);
+  border-radius: 999px;
+}
+
+.hero-title {
+  margin: 0 0 16px;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  line-height: 1.2;
+  font-weight: 800;
+}
+
+.hero-subtitle {
+  display: block;
+  margin-top: 8px;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.hero-lead {
+  margin: 0 0 28px;
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ボタン共通 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 22px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1px solid transparent;
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary,
+.btn-secondary {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #1c1008;
+}
+
+.btn-primary:hover,
+.btn-secondary:hover {
+  background-color: var(--accent-strong);
+  border-color: var(--accent-strong);
+  color: #ffffff;
+}
+
+.btn-sm {
+  padding: 8px 14px;
+  font-size: 0.85rem;
+}
+
+/* ステータスカード */
+.status-card {
+  background-color: var(--bg-card);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.status-card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  background-color: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--success);
+}
+
+.status-list {
+  margin: 0;
+  padding: 18px;
+  display: grid;
+  gap: 14px;
+}
+
+.status-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--border-color);
+}
+
+.status-item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.status-item dt {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.status-item dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: right;
+}
+
+/* ================================
+   セクション・カード共通
+================================ */
+.section {
+  padding: 64px 0;
+}
+
+.section-alt {
+  background-color: var(--bg-alt);
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.section-head {
+  margin-bottom: 28px;
+}
+
+.section-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+
+.section-head h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.section-desc {
+  margin: 8px 0 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.card {
+  background-color: var(--bg-card);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 26px;
+}
+
+/* ================================
+   基本情報
+================================ */
+.profile-grid {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 28px;
+}
+
+.profile-field dt {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.profile-field dd {
+  margin: 0;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+/* ================================
+   自己アピール欄
+================================ */
+.self-pr-card {
+  border-left: 4px solid var(--accent);
+}
+
+.self-pr-catch {
+  margin: 0 0 18px;
+  font-size: 1.2rem;
+  color: var(--accent);
+  line-height: 1.5;
+}
+
+.self-pr-body p {
+  margin: 0 0 14px;
+}
+
+.self-pr-body p:last-child {
+  margin-bottom: 0;
+}
+
+.strength-grid {
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border-color);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.strength-item {
+  background-color: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.strength-num {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.strength-item h4 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.strength-item p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* ================================
+   制作作品
+================================ */
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.work-card {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.work-thumb {
+  height: 190px;
+  background: linear-gradient(135deg, #2d211a, #1a1411);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  padding: 16px;
+  text-align: center;
+}
+
+.work-body {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.work-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.tag {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.work-body h3 {
+  margin: 0 0 10px;
+  font-size: 1.2rem;
+}
+
+.work-summary {
+  margin: 0 0 14px;
+  color: var(--text-muted);
+  font-size: 0.93rem;
+}
+
+.work-points {
+  margin: 0 0 18px;
+  padding-left: 18px;
+  font-size: 0.9rem;
+}
+
+.work-points li + li {
+  margin-top: 6px;
+}
+
+.work-links {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ================================
+   スキル
+================================ */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.skill-card h3 {
+  margin: 0 0 18px;
+  font-size: 1.05rem;
+}
+
+.skill-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.skill-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 6px;
+  font-size: 0.92rem;
+}
+
+.skill-name {
+  font-weight: 600;
+}
+
+.skill-percent {
+  font-size: 0.82rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.skill-bar {
+  height: 10px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+}
+
+.skill-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent-strong), var(--accent));
+}
+
+/* ================================
+   連絡先・フッター
+================================ */
+.contact-card p {
+  margin: 0 0 18px;
+  color: var(--text-muted);
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-color);
+  padding: 26px 0;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.footer-inner p {
+  margin: 0;
+}
+
+/* ================================
+   レスポンシブ対応
+================================ */
+@media (max-width: 860px) {
+  .hero-grid,
+  .works-grid,
+  .skills-grid,
+  .strength-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 12px 0;
+  }
+
+  .nav-links {
+    gap: 14px;
+    font-size: 0.85rem;
+  }
+
+  .hero {
+    padding: 48px 0 44px;
+  }
+
+  .section {
+    padding: 48px 0;
+  }
+
+  .card {
+    padding: 20px;
+  }
+}

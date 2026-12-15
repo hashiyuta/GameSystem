@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>橋爪悠汰 | ゲームプログラマー ポートフォリオ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ヘッダーナビゲーション -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-name">橋爪 悠汰</span>
+      </a>
+      <nav class="nav-links" aria-label="メインナビゲーション">
+        <a href="#profile">基本情報</a>
+        <a href="#self-pr">自己アピール</a>
+        <a href="#works">制作作品</a>
+        <a href="#skills">スキル</a>
+        <a href="#contact">連絡先</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ヒーローセクション -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="hero-badge">GAME PROGRAMMER PORTFOLIO</p>
+          <h1 class="hero-title">
+            橋爪 悠汰
+            <span class="hero-subtitle">ゲームプログラマー志望</span>
+          </h1>
+          <p class="hero-lead">
+            <!-- 編集ポイント: 一言コンセプトや目指すプログラマー像を記述してください -->
+            遊んで楽しい手触りと、保守しやすい設計を両立するゲームプログラマーを目指しています。
+          </p>
+          <div class="hero-actions">
+            <a href="#self-pr" class="btn btn-primary">自己アピールを見る</a>
+            <a href="#works" class="btn btn-secondary">制作作品を見る</a>
+          </div>
+        </div>
+
+        <!-- 学生基本ステータスカード -->
+        <aside class="status-card" aria-label="学生プロフィール概要">
+          <div class="status-card-header">
+            <span class="status-dot"></span>
+          </div>
+          <dl class="status-list">
+            <div class="status-item">
+              <dt>氏名</dt>
+              <dd>橋爪 悠汰</dd>
+            </div>
+            <div class="status-item">
+              <dt>学籍番号</dt>
+              <dd class="mono">25A31A0044</dd>
+            </div>
+            <div class="status-item">
+              <dt>所属学科</dt>
+              <dd>スーパーゲームクリエイター専攻</dd>
+            </div>
+            <div class="status-item">
+              <dt>志望職種</dt>
+              <dd>ゲームプログラマー</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 基本情報セクション -->
+    <section id="profile" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label mono">01 / PROFILE</span>
+          <h2>基本情報</h2>
+        </div>
+
+        <div class="card profile-card">
+          <dl class="profile-grid">
+            <div class="profile-field">
+              <dt>氏名</dt>
+              <dd>橋爪 悠汰（はしづめ ゆうた）<!-- 編集ポイント: 読み仮名を確認・修正してください --></dd>
+            </div>
+            <div class="profile-field">
+              <dt>学籍番号</dt>
+              <dd class="mono">25A31A0044</dd>
+            </div>
+            <div class="profile-field">
+              <dt>所属学科</dt>
+              <dd>スーパーゲームクリエイター専攻</dd>
+            </div>
+            <div class="profile-field">
+              <dt>志望職種</dt>
+              <dd>ゲームプログラマー（クライアント / インゲーム / ツール等）</dd>
+            </div>
+            <div class="profile-field">
+              <dt>学校名・学年</dt>
+              <dd>京都デザイン＆テクノロジー専門学校 2年（2029年3月卒業見込み）</dd>
+            </div>
+            <div class="profile-field">
+              <dt>関心領域</dt>
+              <dd><!-- 編集ポイント: 興味のある分野を記入 -->アクションゲーム制御、AI、ゲームシステム設計</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- 自己アピール欄セクション -->
+    <section id="self-pr" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label mono">02 / SELF PROMOTION</span>
+          <h2>自己PR</h2>
+        </div>
+
+        <div class="card self-pr-card">
+          <!-- 編集ポイント: 採用担当者の目を引くキャッチコピーを1行で書いてください -->
+          <h3 class="self-pr-catch">
+            「課題の原因を構造から見つけ、動くプロトタイプで素早く検証する推進力」
+          </h3>
+
+          <!-- 編集ポイント: 以下の文章をご自身のエピソードに合わせて書き換えてください -->
+          <div class="self-pr-body">
+            <p>
+              私はスーパーゲームクリエイター専攻でゲーム開発を学ぶ中で、「企画の面白さを最短で確かめられる実装力」と「チームで開発を止めない協調性」を意識して取り組んできました。
+            </p>
+            <p>
+              制作では、ただ仕様通りに動かすだけでなく、操作レスポンスの違和感や処理負荷の原因を計測・言語化し、改善を重ねることを大切にしています。また、チーム制作においてはプランナーやデザイナーが調整しやすいようにパラメータを外部化・可視化するなど、周囲の作業効率を高める実装も心がけています。
+            </p>
+            <p>
+              今後はこれまでの個人・チーム制作で培ったプログラミング基礎と課題解決力を活かし、プレイヤーの体験価値を高められるゲームプログラマーとして貢献したいと考えています。
+            </p>
+          </div>
+
+          <!-- 強み3ポイント（必要に応じて編集・削除してください） -->
+          <div class="strength-grid">
+            <div class="strength-item">
+              <span class="strength-num mono">STRENGTH 01</span>
+              <h4>プロトタイピングの速さ</h4>
+              <p><!-- 編集ポイント -->コアとなるゲームループを短期間で実装し、プレイテストを通じて素早く改善できます。</p>
+            </div>
+            <div class="strength-item">
+              <span class="strength-num mono">STRENGTH 02</span>
+              <h4>調整しやすい設計</h4>
+              <p><!-- 編集ポイント -->Inspectorや設定ファイルを活用し、非エンジニアでも触りやすい実装を意識しています。</p>
+            </div>
+            <div class="strength-item">
+              <span class="strength-num mono">STRENGTH 03</span>
+              <h4>デバッグ・原因究明力</h4>
+              <p><!-- 編集ポイント -->ログやプロファイラを用いてバグやフレームレート低下の原因を特定し、粘り強く解決します。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 制作作品セクション（拡張用ベース） -->
+    <section id="works" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label mono">03 / WORKS</span>
+          <h2>制作作品</h2>
+          <p class="section-desc">
+            <!-- 編集ポイント: 実際の制作作品に合わせてカードを増減・編集してください -->
+            以下は作品紹介のベーステンプレートです。動画リンク・GitHub・工夫した実装ポイントを追加してください。
+          </p>
+        </div>
+
+        <div class="works-grid">
+          <!-- 作品カード 1 -->
+          <article class="card work-card">
+            <div class="work-thumb">
+              <span>WORK 01 / スクリーンショット・GIF枠</span>
+            </div>
+            <div class="work-body">
+              <div class="work-meta">
+                <span class="tag">個人制作</span>
+                <span class="mono">開発期間: 6ヶ月</span>
+              </div>
+              <h3>タイトル</h3>
+              <p class="work-summary">
+                企画、プログラミング全般
+                
+              </p>
+              <ul class="work-points">
+                <li><strong>担当箇所：</strong></li>
+                <li><strong>使用技術：</strong>Unity / C#</li>
+                <li><strong>工夫した点：</strong>当たり判定の最適化やステートマシンによるキャラクター制御を実装。</li>
+              </ul>
+              <div class="work-links">
+                <a href="#" class="btn btn-sm btn-secondary">GitHub（準備中）</a>
+                <a href="#" class="btn btn-sm btn-secondary">プレイ動画（準備中）</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 作品カード 2 -->
+          <article class="card work-card">
+            <div class="work-thumb">
+              <span>WORK 02 / スクリーンショット・GIF枠</span>
+            </div>
+            <div class="work-body">
+              <div class="work-meta">
+                <span class="tag">チーム制作（○名）</span>
+                <span class="mono">開発期間: ○ヶ月</span>
+              </div>
+              <h3>タイトル</h3>
+              <p class="work-summary">
+                チーム制作で担当したゲームの概要を記述します。自分がどのシステムを担当し、チームにどう貢献したかを明確にします。
+              </p>
+              <ul class="work-points">
+                <li><strong>担当箇所：</strong>プレイヤー制御 / 敵AI / UI実装</li>
+                <li><strong>使用技術：</strong>Unity / C# / Git</li>
+                <li><strong>工夫した点：</strong>デザイナーが数値を調整しやすいScriptableObject設計を導入。</li>
+              </ul>
+              <div class="work-links">
+                <a href="#" class="btn btn-sm btn-secondary">GitHub（準備中）</a>
+                <a href="#" class="btn btn-sm btn-secondary">プレイ動画（準備中）</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- スキルセクション（拡張用ベース） -->
+    <section id="skills" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label mono">04 / SKILLS</span>
+          <h2>技術スキル</h2>
+          <p class="section-desc">
+            <!-- 編集ポイント: 数値（% と style="width: ○%"）をご自身の習得度に合わせて調整してください -->
+            現在の技術習得度の目安です（サンプル値のため、ご自身の実感に合わせて数値を変更してください）。
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="card skill-card">
+            <h3>プログラミング言語</h3>
+            <ul class="skill-list">
+              <li class="skill-item">
+                <div class="skill-info">
+                  <span class="skill-name">C++</span>
+                  <span class="skill-percent mono">30%</span>
+                </div>
+                <div class="skill-bar" role="progressbar" aria-label="C++ 習得度" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+                  <div class="skill-bar-fill" style="width: 30%;"></div>
+                </div>
+              </li>
+              <li class="skill-item">
+                <div class="skill-info">
+                  <span class="skill-name">C#</span>
+                  <span class="skill-percent mono">40%</span>
+                </div>
+                <div class="skill-bar" role="progressbar" aria-label="C# 習得度" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
+                  <div class="skill-bar-fill" style="width: 40%;"></div>
+                </div>
+              </li>
+              <li class="skill-item">
+                <div class="skill-info">
+                  <span class="skill-name">C</span>
+                  <span class="skill-percent mono">50%</span>
+                </div>
+                <div class="skill-bar" role="progressbar" aria-label="C 習得度" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100">
+                  <div class="skill-bar-fill" style="width: 50%;"></div>
+                </div>
+              </li>
+              <li class="skill-item">
+                <div class="skill-info">
+                  <span class="skill-name">HTML / CSS</span>
+                  <span class="skill-percent mono">30%</span>
+                </div>
+                <div class="skill-bar" role="progressbar" aria-label="HTML / CSS 習得度" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100">
+                  <div class="skill-bar-fill" style="width: 30%;"></div>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="card skill-card">
+            <h3>ゲームエンジン / API</h3>
+            <ul class="skill-list">
+              <li class="skill-item">
+                <div class="skill-info">
+                  <span class="skill-name">Unity</span>
+                  <span class="skill-percent mono">40%</span>
+                </div>
+                <div class="skill-bar" role="progressbar" aria-label="Unity 習得度" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
+                  <div class="skill-bar-fill" style="width: 40%;"></div>
+                </div>
+              </li>
+              <li class="skill-item">
+                <div class="skill-info">
+                  <span class="skill-name">DirectX</span>
+                  <span class="skill-percent mono">20%</span>
+                </div>
+                <div class="skill-bar" role="progressbar" aria-label="DirectX 習得度" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">
+                  <div class="skill-bar-fill" style="width: 20%;"></div>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="card skill-card">
+            <h3>開発ツール / その他</h3>
+            <ul class="skill-list">
+              <li class="skill-item">
+                <div class="skill-info">
+                  <span class="skill-name">Visual Studio</span>
+                  <span class="skill-percent mono">40%</span>
+                </div>
+                <div class="skill-bar" role="progressbar" aria-label="Visual Studio 習得度" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100">
+                  <div class="skill-bar-fill" style="width: 60%;"></div>
+                </div>
+              </li>
+              <li class="skill-item">
+                <div class="skill-info">
+                  <span class="skill-name">Git / GitHub</span>
+                  <span class="skill-percent mono">40%</span>
+                </div>
+                <div class="skill-bar" role="progressbar" aria-label="Git / GitHub 習得度" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100">
+                  <div class="skill-bar-fill" style="width: 50%;"></div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 連絡先セクション -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label mono">05 / CONTACT</span>
+          <h2>連絡先・リンク</h2>
+        </div>
+
+        <div class="card contact-card">
+          <p>
+            ポートフォリオをご覧いただきありがとうございます。作品やソースコードについてのご質問は、以下よりご連絡ください。
+          </p>
+          <!-- 編集ポイント: ご自身のGitHub URLに差し替えてください -->
+          <div class="contact-links">
+            <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=ktc25a31a0044@edu.kyoto-tech.ac.jp" target="_blank" rel="noopener noreferrer" class="btn btn-primary">メール: ktc25a31a0044@edu.kyoto-tech.ac.jp</a>
+            <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>橋爪 悠汰 | 学籍番号: <span class="mono">25A31A0044</span> | スーパーゲームクリエイター専攻</p>
+      <p class="mono">&copy; 2026 Yuta Hashizume</p>
+    </div>
+  </footer>
+</body>
+</html>
